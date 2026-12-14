@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050705">
+<title>MovieMonstrr — System Maintenance</title>
+<style>
+:root{--black:#050705;--green:#38ed18;--green2:#19b90d;--amber:#ffb21a;--red:#f04438;--white:#f7f7f2}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--black);color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif}
+body{overflow-x:hidden}
+.page{min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;background:radial-gradient(ellipse at 22% 48%,rgba(18,95,12,.22),transparent 44%),radial-gradient(ellipse at 86% 54%,rgba(22,111,9,.15),transparent 38%),#050705}
+.page:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:4px 4px}
+header{height:104px;flex:0 0 104px;border-bottom:1px solid rgba(56,237,24,.28);display:flex;align-items:center;justify-content:space-between;padding:12px clamp(22px,4vw,62px);gap:24px;background:rgba(0,0,0,.58)}
+.brand{display:flex;align-items:center;min-width:230px}
+.brand img{display:block;width:clamp(220px,26vw,370px);height:78px;object-fit:contain;object-position:left center;filter:drop-shadow(0 0 12px rgba(48,230,20,.12))}
+.header-right{display:flex;align-items:center;gap:30px}
+.status-top{display:flex;align-items:center;gap:13px;color:var(--green);font-size:15px;font-weight:700;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 15px rgba(56,237,24,.85);animation:pulse 1.8s infinite}
+.socials{display:flex;align-items:center;gap:13px;border-left:1px solid rgba(56,237,24,.45);padding-left:28px}
+.socials a{width:46px;height:46px;border:1px solid rgba(56,237,24,.72);border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;transition:.25s}
+.socials a:hover{background:rgba(56,237,24,.15);box-shadow:0 0 18px rgba(56,237,24,.25);transform:translateY(-2px)}
+.socials svg{width:20px;height:20px;fill:currentColor}
+main{width:100%;max-width:1600px;margin:0 auto;flex:1;min-height:610px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(480px,.95fr);align-items:center;position:relative}
+.art-wrap{height:100%;min-height:610px;position:relative;display:flex;align-items:stretch;overflow:hidden}
+.art-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 68%,#050705 100%),linear-gradient(0deg,#050705 0%,transparent 20%,transparent 88%,rgba(0,0,0,.15));pointer-events:none}
+.art{width:100%;height:100%;min-height:610px;object-fit:cover;object-position:38% center;filter:saturate(1.04) contrast(1.04)}
+.copy{padding:54px clamp(30px,4vw,70px) 56px 22px;position:relative;z-index:1;text-align:center}
+h1{font-family:Impact,'Arial Black',system-ui,sans-serif;font-size:clamp(42px,5.1vw,76px);line-height:.99;letter-spacing:.025em;margin:0 0 28px;text-transform:uppercase;font-style:italic;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.5)}
+h1 span{display:block;color:var(--white);white-space:nowrap}
+h1 strong{display:block;color:var(--green);font-weight:inherit;white-space:nowrap;text-shadow:0 0 24px rgba(56,237,24,.16)}
+.swoosh{height:5px;width:48%;margin:-8px auto 26px;border-radius:50%;border-top:4px solid var(--amber);transform:rotate(-2deg);filter:drop-shadow(0 0 5px rgba(255,178,26,.35))}
+.description{font-size:clamp(16px,1.5vw,21px);line-height:1.5;color:#e7e7e4;max-width:680px;margin:0 auto 16px}
+.back{font-size:clamp(17px,1.55vw,22px);font-weight:800;color:var(--amber);margin:0 0 34px}
+.status-card{max-width:680px;margin:0 auto;border:2px solid var(--green);border-radius:22px;padding:20px 28px;display:flex;align-items:center;gap:24px;text-align:left;background:linear-gradient(110deg,rgba(24,114,13,.24),rgba(5,18,5,.68));box-shadow:0 0 22px rgba(56,237,24,.18),inset 0 0 24px rgba(56,237,24,.08);position:relative}
+.status-card:before,.status-card:after{content:"";position:absolute;width:26px;height:26px;border-color:var(--green);border-style:solid}
+.status-card:before{top:-2px;left:-2px;border-width:2px 0 0 2px;border-radius:18px 0 0}
+.status-card:after{bottom:-2px;right:-2px;border-width:0 2px 2px 0;border-radius:0 0 18px}
+.gear{width:108px;height:108px;flex:0 0 108px;border:1px solid rgba(56,237,24,.4);border-radius:50%;display:grid;place-items:center;color:var(--green);box-shadow:0 0 22px rgba(56,237,24,.12),inset 0 0 18px rgba(56,237,24,.12)}
+.gear svg{width:62px;height:62px;fill:currentColor;animation:rotate 18s linear infinite;filter:drop-shadow(0 0 8px rgba(56,237,24,.5))}
+.status-copy{border-left:1px solid rgba(56,237,24,.45);padding-left:26px}
+.eyebrow{font-family:monospace;letter-spacing:.19em;color:var(--green);font-weight:800;font-size:15px;margin-bottom:9px}
+.eyebrow:before{content:"";display:inline-block;width:11px;height:11px;background:var(--green);border-radius:50%;margin-right:10px;box-shadow:0 0 10px var(--green)}
+.status-title{font-size:clamp(21px,2vw,30px);font-weight:800;letter-spacing:-.035em}
+.tagline{font-size:16px;font-style:italic;color:#e8e8e4;margin:24px 0 0}
+.tagline:after{content:"";display:block;width:130px;border-top:3px solid var(--amber);border-radius:50%;margin:14px auto 0;transform:rotate(-5deg)}
+footer{height:90px;flex:0 0 90px;border-top:2px solid var(--green);display:flex;align-items:center;justify-content:space-between;padding:12px clamp(22px,3vw,48px);position:relative;background:rgba(0,0,0,.82);gap:20px}
+footer:before{content:"";position:absolute;left:0;right:0;top:-7px;height:3px;background:linear-gradient(90deg,var(--amber),transparent 24%,var(--green) 55%,transparent);opacity:.8}
+.footer-brand{display:flex;align-items:center;gap:18px;min-width:0}
+.footer-brand img{width:220px;height:58px;object-fit:contain;object-position:left center}
+.copyright{border-left:1px solid rgba(255,178,26,.55);padding-left:20px;color:#d5d5d0;font-size:14px;white-space:nowrap}
+.stay{font-family:monospace;color:var(--amber);letter-spacing:.28em;font-weight:800;font-size:15px;white-space:nowrap}
+.stay:before,.stay:after{content:"◆";font-size:10px;margin:0 12px;color:var(--amber)}
+@keyframes pulse{50%{opacity:.45;box-shadow:0 0 4px rgba(56,237,24,.3)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@media(max-width:900px){
+ header{height:auto;min-height:88px;flex-basis:auto;padding:10px 20px}.brand img{width:230px;height:62px}.header-right{gap:14px}.status-top{font-size:11px}.socials{gap:7px;padding-left:12px}.socials a{width:36px;height:36px}
+ main{grid-template-columns:1fr;min-height:0}.art-wrap{min-height:0;height:52vw;max-height:470px;order:0}.art{min-height:0;object-position:38% 38%}.art-wrap:after{background:linear-gradient(0deg,#050705 0%,transparent 28%,transparent 75%,rgba(0,0,0,.1))}
+ .copy{padding:6px 24px 48px;order:1}h1{font-size:clamp(42px,8vw,66px)}.description{max-width:620px}.status-card{max-width:620px}
+ footer{height:auto;min-height:82px;flex-basis:auto}.footer-brand img{width:170px}.copyright{font-size:12px}
+}
+@media(max-width:560px){
+ header{align-items:flex-start;flex-direction:column;gap:7px;padding:9px 16px 12px}.brand img{width:210px;height:54px}.header-right{width:100%;justify-content:space-between}.status-top{font-size:10px;letter-spacing:.02em}.socials{border-left:0;padding-left:0}.socials a{width:32px;height:32px}
+ .art-wrap{height:78vw;max-height:390px}.art{object-position:35% 35%}.copy{padding:0 17px 38px}h1{font-size:clamp(36px,10vw,52px);margin-bottom:21px}h1 span,h1 strong{white-space:normal}.swoosh{margin-bottom:20px}.description{font-size:15px}.back{font-size:17px;margin-bottom:24px}
+ .status-card{padding:15px 13px;gap:13px;border-radius:16px}.gear{width:65px;height:65px;flex-basis:65px}.gear svg{width:39px;height:39px}.status-copy{padding-left:13px}.eyebrow{font-size:10px;letter-spacing:.13em}.eyebrow:before{width:8px;height:8px;margin-right:6px}.status-title{font-size:18px}.tagline{font-size:13px;line-height:1.4}
+ footer{padding:12px 15px;flex-wrap:wrap;justify-content:center;text-align:center;gap:8px}.footer-brand{width:100%;justify-content:center;gap:10px}.footer-brand img{width:150px;height:42px}.copyright{font-size:10px;padding-left:10px}.stay{font-size:11px;letter-spacing:.2em}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <a class="brand" href="#" aria-label="MovieMonstrr"><img src="assets/wordmark.png" alt="MovieMonstrr"></a>
+  <div class="header-right">
+    <div class="status-top"><span class="dot"></span> System Maintenance</div>
+    <nav class="socials" aria-label="Social links">
+      <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.4l7.3-8.4L1.8 2h6.5l4.4 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.8V8.2l6.3 3.8-6.3 3.8Z"/></svg></a>
+      <a href="#" aria-label="Discord"><svg viewBox="0 0 24 24"><path d="M19.7 5.2A18 18 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.2C1.5 9.3.7 13.3 1.1 17.3a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.4 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.2-12.1ZM8.7 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="art-wrap"><img class="art" src="assets/mascot-cinema.jpg" alt="MovieMonstrr mascot relaxing in a cinema seat with popcorn"></div>
+  <section class="copy">
+    <h1><span>We're tuning</span><strong>the projector.</strong></h1>
+    <div class="swoosh"></div>
+    <p class="description">We're making some improvements behind the scenes<br class="desktop-break"> to bring you a better movie discovery experience.</p>
+    <p class="back">We'll be back on screen shortly.</p>
+    <div class="status-card">
+      <div class="gear" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 3a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.8 7.8 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-3a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4-2.1-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg></div>
+      <div class="status-copy"><div class="eyebrow">Platform Status</div><div class="status-title">Maintenance in progress</div></div>
+    </div>
+    <p class="tagline">Your next movie adventure isn't going anywhere.</p>
+  </section>
+</main>
+<footer>
+  <div class="footer-brand"><img src="assets/wordmark.png" alt="MovieMonstrr"><span class="copyright">© 2026. A new way to discover cinema.</span></div>
+  <div class="stay">Stay tuned...</div>
+</footer>
+</div>
+</body>
+</html>
